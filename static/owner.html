@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2563eb">
+<link rel="icon" type="image/png" href="/static/favicon.png">
+<title>Owner settings</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="appbar"><a class="icon-btn" href="/" aria-label="Back">←</a><h1>Owner settings</h1></header>
+<main class="view">
+  <div class="card">
+    <p class="muted">Change the default values students see. Students can still edit the VAT rate for their own
+    calculation. You need the owner passcode that setup printed (or the OWNER_PASSCODE value on your host).</p>
+    <label for="passcode">Owner passcode</label>
+    <input id="passcode" type="password" autocomplete="off">
+    <label for="vatRate">Default VAT rate (%)</label>
+    <input id="vatRate" type="number" min="0" max="100" step="0.01" inputmode="decimal">
+    <label for="symbol">Currency symbol</label>
+    <input id="symbol" type="text" maxlength="5">
+    <label for="home">Home currency (3-letter code, e.g. ZAR)</label>
+    <input id="home" type="text" maxlength="3" autocapitalize="characters">
+    <button id="saveBtn" class="primary">Save settings</button>
+    <div id="msg" class="error" role="status"></div>
+  </div>
+</main>
+<script src="/static/owner.js"></script>
+</body>
+</html>
