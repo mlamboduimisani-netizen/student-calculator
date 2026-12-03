@@ -1,0 +1,14 @@
+# Render "Blueprint": tells Render how to run this app on the free plan.
+services:
+  - type: web
+    name: student-calculator
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 1 --threads 4 --timeout 60 --bind 0.0.0.0:$PORT
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATABASE_URL        # paste your Neon connection string when asked
+        sync: false
+      - key: OWNER_PASSCODE      # Render creates a random passcode for you
+        generateValue: true
